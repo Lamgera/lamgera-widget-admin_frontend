@@ -1,0 +1,200 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(243, 206, 172, 0.55),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(196, 124, 79, 0.18),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #f7f2ea 0%, var(--bg) 100%);
+  color: var(--text);
+  line-height: 1.5;
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+/* Единый акцентный цвет для нативных контролов браузера */
+input,
+select,
+textarea,
+button {
+  accent-color: var(--brand);
+}
+
+/* Кастомный фокус вместо дефолтного синего */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.search-input,
+.select-input,
+.days-input,
+.date-input,
+.pagination-page-input,
+.login-input,
+.confirm-modal textarea {
+  min-height: var(--control-min-height);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: #fffaf3;
+  padding: 0 14px;
+  color: var(--text);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.search-input:focus,
+.select-input:focus,
+.days-input:focus,
+.date-input:focus,
+.pagination-page-input:focus,
+.login-input:focus,
+.confirm-modal textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+  outline: none;
+}
+
+.select-input {
+  appearance: auto;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.search-input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.days-input {
+  width: 110px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.date-input {
+  padding: 0 12px;
+  flex: 0 1 auto;
+}
+
+/* Чекбоксы чуть крупнее, чтобы лучше читались в карточках виджетов */
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.ghost-button,
+.primary-button,
+.danger-button,
+.armed-button {
+  min-height: var(--control-min-height);
+  border-radius: var(--radius-md);
+  padding: 0 16px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    filter 0.14s ease;
+  white-space: nowrap;
+}
+
+.ghost-button:hover:not(:disabled),
+.primary-button:hover:not(:disabled),
+.danger-button:hover:not(:disabled),
+.armed-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.03);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color: #fff;
+  box-shadow: 6px 8px 14px rgba(146, 70, 35, 0.25);
+}
+
+.ghost-button {
+  background: #fff8f0;
+  border-color: var(--line);
+  color: #614f40;
+}
+
+.danger-button {
+  background: #fff0ee;
+  color: var(--danger);
+  border-color: #efc2ba;
+}
+
+.armed-button {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+  box-shadow: 0 14px 26px rgba(171, 63, 49, 0.3);
+  animation: armed-pulse 1s ease-in-out infinite;
+}
+
+@keyframes armed-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}

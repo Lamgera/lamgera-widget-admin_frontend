@@ -1,0 +1,18 @@
+{
+  "name": "crm82-admin_frontend",
+  "private": true,
+  "type": "module",
+  "description": "Internal CRM82 admin panel for managing widget access across all amoCRM accounts",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "npm-run-all": "^4.1.5",
+    "vite": "^8.3.4"
+  }
+}
